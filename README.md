@@ -4,10 +4,6 @@ Programabilni skladovni kalkulator v Javi (izrazi v obratnem poljskem zapisu). T
 
 ## Zgradba
 
-Navodila za naloge se objavljajo sproti v mapi `navodila/`. Dokumentacija paketov, vmesnikov zbirk in njihovih izvedb je v javadocu (`package-info.java` in komentarji pri razredih in metodah v mapi `src/`), navodila za testiranje izvedb pa v javadocu razreda `testi.TestZbirke`.
-
-Javadoc si lahko ogledate v IDE-ju (ob premiku miške nad razred ali metodo) ali pa ga ustvarite kot spletne strani z ukazom `./run.sh doc` in odprete `out/doc/index.html`.
-
 Izvorna koda je v mapi `src/` in njenih podmapah:
 
 - `zbirke/` – vmesniki zbirk (ni jih treba spreminjati)
@@ -18,10 +14,16 @@ Izvorna koda je v mapi `src/` in njenih podmapah:
   - izvedbi vrste `ArrayQueue`, `LinkedQueue`
   - izvedbi dvostrane vrste `ArrayDeque`, `LinkedDeque`
   - izvedbi slovarja `ArrayMap` in množice `ArraySet`
-- `stroj/` – skladovni izvajalni stroj: razredi `Engine0` … `Engine5` (vsak ustreza eni nalogi) in `Directory` (nabor poimenovanih zbirk, od Naloge1 dalje)
+- `stroj/` – skladovni izvajalni stroj
+  - razredi `Engine0` … `Engine5` (vsak ustreza eni nalogi)
+  - razred `Directory` (nabor poimenovanih zbirk)
 - `Skladkulator.java` – glavni program
   - številko naloge (0–5) podate kot argument in sam izbere ustrezen `EngineN`
 - `testi/TestZbirke.java` – samopreverjanje izvedb zbirk
+
+Dokumentacija paketov, vmesnikov zbirk in njihovih izvedb je v javadocu (`package-info.java` in komentarji pri razredih in metodah v mapi `src/`), navodila za testiranje izvedb pa v javadocu razreda `testi.TestZbirke`.
+
+Javadoc si lahko ogledate v ustreznem urejevalniku (ob premiku miške nad razred ali metodo) ali pa ga ustvarite kot spletne strani z ukazom `./run.sh doc` in odprete `out/doc/index.html`.
 
 ## Datoteke za dopolnitev
 
