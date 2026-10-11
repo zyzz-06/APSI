@@ -1,3 +1,9 @@
+# Razno
+out/
+.DS_Store
+__pycache__/
+*.class
+
 # ---> Java
 # Compiled class file
 *.class

@@ -8,7 +8,7 @@ Uporaba (iz mape Skladkulator, po prevajanju; ukaza ./run.sh test-primeri in ./r
 
 Primeri v navodilih: vsak blok kode (med ```) se požene z Engine stopnje N (iz imena datoteke NalogaN.md).
 Pričakovani izpis berejo iz komentarjev:
-  - »...« v komentarjih: izpis programa (po žetonih, po vrstnem redu pojavitve; prazne vrstice se ne štejejo),
+  - »...« v komentarjih: izpis programa (po simbolih, po vrstnem redu pojavitve; prazne vrstice se ne štejejo),
   - /* -> ... */: vsebina glavnega sklada (od dna proti vrhu) po izvedeni vrstici; besedilo za vejico
     se ne upošteva, besedilo v oklepajih prav tako, (prazen sklad) pomeni prazen sklad.
   - večvrstični komentar, ki se začne v novi vrstici in nima » « ali ->: izpis programa (sledi urejanja).

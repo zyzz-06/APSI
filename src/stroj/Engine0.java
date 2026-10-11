@@ -25,8 +25,8 @@ public class Engine0 {
     }
 
     /**
-     * Obdela en token do konca v treh zaporednih korakih: najprej ga morda prestreže način ({@link #intercept}),
-     * nato vgrajeni ukaz ({@link #eval}), sicer rezervni korak ({@link #fallback}). Prvi korak, ki token uspešno
+     * Obdela en simbol do konca v treh zaporednih korakih: najprej ga morda prestreže način ({@link #intercept}),
+     * nato vgrajeni ukaz ({@link #eval}), sicer rezervni korak ({@link #fallback}). Prvi korak, ki simbol uspešno
      * obdela (vrne true), konča metodo; fallback se izvede le, če noben od prejšnjih korakov ni uspel.
      */
     protected void process(String token) throws CollectionException {
@@ -36,8 +36,8 @@ public class Engine0 {
     }
 
     /**
-     * Prestreže token, ki ga je treba obdelati drugače kot navaden ukaz (npr. komentar ali blok). Vrne true, če je
-     * token obdelan.
+     * Prestreže simbol, ki ga je treba obdelati drugače kot navaden ukaz (npr. komentar ali blok). Vrne true, če je
+     * simbol obdelan.
      * <p>
      * Komentarje obdelate tako, da si zapomnite, da ste znotraj komentarja, in izpustite vse simbole do vključno
      * <code>*&#47;</code>. Kasneje boste sem dodali še obdelavo blokov.
@@ -58,8 +58,8 @@ public class Engine0 {
     }
 
     /**
-     * Pokliče se, kadar token ni bil ne prestrežen ne prepoznan kot vgrajeni ukaz. Če se token začne z
-     * <code>'</code>, na sklad potisnite preostanek niza, sicer token samo potisnite na sklad. Kasneje boste sem
+     * Pokliče se, kadar simbol ni bil ne prestrežen ne prepoznan kot vgrajeni ukaz. Če se simbol začne z
+     * <code>'</code>, na sklad potisnite preostanek niza, sicer simbol samo potisnite na sklad. Kasneje boste sem
      * dodali še obdelavo funkcij.
      */
     protected void fallback(String token) throws CollectionException {
