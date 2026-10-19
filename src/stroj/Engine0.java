@@ -35,16 +35,24 @@ public class Engine0 {
         fallback(token);
     }
 
+    protected boolean inComment = false;
+
     /**
      * Prestreže simbol, ki ga je treba obdelati drugače kot navaden ukaz (npr. komentar ali blok). Vrne true, če je
      * simbol obdelan.
      * <p>
-     * Komentarje obdelate tako, da si zapomnite, da ste znotraj komentarja, in izpustite vse simbole do vključno
+     * Komentarje obdelamo tako, da si zapomnimo, da smo znotraj komentarja, in izpustimo vse simbole do vključno
      * <code>*&#47;</code>. Kasneje boste sem dodali še obdelavo blokov.
      */
     protected boolean intercept(String token) throws CollectionException {
-        // TODO
-        throw new UnsupportedOperationException("TODO");
+        if (inComment) {
+            if ("*/".equals(token)) inComment = false;
+            return true;
+        } else if ("/*".equals(token)) {
+            inComment = true;
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -53,17 +61,34 @@ public class Engine0 {
      * Simbol primerjajte z imeni ukazov (npr. s switch). Če se ujema, ukaz izvedite in korak je uspel, sicer ne.
      */
     protected boolean eval(String cmd) throws CollectionException {
-        // TODO
-        throw new UnsupportedOperationException("TODO");
+        switch (cmd) {
+            case "dup":
+                stack.push(stack.top());
+                return true;
+            case "swap": {
+                String y = stack.pop(), x = stack.pop();
+                stack.push(y);
+                stack.push(x);
+                return true;
+            }
+            case "+": {
+                int y = popInt(), x = popInt();
+                stack.push(String.valueOf(x + y));
+                return true;
+            }
+            // TODO: dodajte preostale ukaze iz Naloga0
+            // (preostali ukazi)
+            default:
+                return false;
+        }
     }
 
     /**
      * Pokliče se, kadar simbol ni bil ne prestrežen ne prepoznan kot vgrajeni ukaz. Če se simbol začne z
-     * <code>'</code>, na sklad potisnite preostanek niza, sicer simbol samo potisnite na sklad. Kasneje boste sem
+     * <code>'</code>, na sklad potisne preostanek niza, sicer simbol samo potisne na sklad. Kasneje boste sem
      * dodali še obdelavo funkcij.
      */
     protected void fallback(String token) throws CollectionException {
-        // TODO
-        throw new UnsupportedOperationException("TODO");
+        stack.push(token.startsWith("'") ? token.substring(1) : token);
     }
 }

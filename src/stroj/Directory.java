@@ -115,6 +115,7 @@ public class Directory {
      */
     public void create(String name, String type) throws CollectionException {
         // TODO: glede na type ustvarite ustrezno zbirko (zbirke s poljem naj imajo kapaciteto capacity).
+        // Pri Naloga1 podprite as, aq, ad in fun; pri Naloga2 dodajte še ls, lq in ld.
         throw new UnsupportedOperationException("TODO");
     }
 }

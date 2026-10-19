@@ -1,6 +1,6 @@
 # Skladkulator – predloga
 
-Programabilni skladovni kalkulator v Javi (izrazi v obratnem poljskem zapisu). Ta paket je ogrodje projekta: vmesniki, osnutki razredov in orodja za delo. Mesta, ki jih je treba dopolniti, so označena s `TODO`.
+Programabilni skladovni kalkulator v Javi (programi v obratnem poljskem zapisu). Ta paket je ogrodje projekta: vmesniki, osnutki razredov in orodja za delo. Mesta, ki jih je treba dopolniti, so označena s `TODO`.
 
 ## Zgradba
 
@@ -31,9 +31,9 @@ Izvorne javanske datoteke, ki jih je treba dopolniti pri posamezni nalogi, so po
 
 | naloga | datoteke |
 |---|---|
-| Naloga0 | `ArrayStack`, `LinkedStack`, `Engine0` |
-| Naloga1 | `ArrayQueue`, `LinkedQueue`, `ArrayDeque`, `LinkedDeque`, `ArrayMap`, `Directory`, `Engine1` |
-| Naloga2 | `Engine2` |
+| Naloga0 | `ArrayStack`, `Engine0` |
+| Naloga1 | `ArrayQueue`, `ArrayDeque`, `ArrayMap`, `Directory`, `Engine1` |
+| Naloga2 | `LinkedStack`, `LinkedQueue`, `LinkedDeque`, `Directory`, `Engine2` |
 | Naloga3 | `Engine3` |
 | Naloga4 | `Engine4` |
 | Naloga5 | `ArraySet`, `Engine5` |
@@ -58,7 +58,7 @@ Primer: `./run.sh run 0 <<< "1 2 swap dump"`
 
 Razredi `Engine`*X*, kjer je *X=0,...,5*, so namenjeni implementaciji skladovnega izvajalnega stroja. Vsak `Engine` razširja predhodnika. Pri tem povozi vsaj `eval` (po potrebi pa še `intercept` ali `fallback`) in doda nove zmožnosti. Tako se zmožnosti kopičijo in višja stopnja ohrani vse ukaze nižjih.
 
-### Obdelava izrazov
+### Obdelava programov
 
 Branje in obdelava simbolov sta v razredu `Engine0` (metode `run()`, `process()`, `intercept()`, `eval()` in `fallback()`); njihovo delovanje je opisano v javadocu metod.
 
