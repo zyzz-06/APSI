@@ -76,8 +76,125 @@ public class Engine0 {
                 stack.push(String.valueOf(x + y));
                 return true;
             }
-            // TODO: dodajte preostale ukaze iz Naloga0
-            // (preostali ukazi)
+            case "pop": {
+                stack.pop();
+                return true;
+            }
+            case "-": {
+                int y = popInt(), x = popInt();
+                stack.push(String.valueOf(x-y));
+                return  true;
+            }
+            case "*": {
+                int y = popInt(), x = popInt();
+                stack.push(String.valueOf(x*y));
+                return true;
+            }
+            case "over" :{
+                stack.push(stack.get(stack.count() - 2));
+                return true;
+            }
+            case "rot" :{
+                String z = stack.pop(), y = stack.pop(), x = stack.pop();
+                stack.push(y);
+                stack.push(z);
+                stack.push(x);
+                return true;
+            }
+            case "char" : {
+                int x = popInt();
+                char y = (char) x;
+                stack.push(String.valueOf(y));
+                return true;
+            }
+            case "strlen" :{
+                String x = stack.pop();
+                int y = x.length();
+                stack.push(String.valueOf(y));
+                return true;
+            }
+            case "strcat" :{
+                String x = stack.pop();
+                String y = stack.pop();
+                String z = y+x;
+                stack.push(z);
+                return true;
+
+            }
+            case "strcmp" :{
+                String x = stack.pop();
+                String y = stack.pop();
+                int rez = y.compareTo(x);
+                if (rez > 0) stack.push(String.valueOf(Integer.signum(rez)));
+                if (rez < 0) stack.push(String.valueOf(Integer.signum(rez)));
+                if (rez == 0) stack.push(String.valueOf(Integer.signum(rez)));
+                return true;
+
+            }
+            case "/" :{
+                int x = popInt(), y = popInt();
+                stack.push(String.valueOf(y/x));
+                return true;
+            }
+            case "%" :{
+                int x = popInt(), y = popInt();
+                stack.push(String.valueOf(y%x));
+                return true;
+            }
+            case "<" :{
+                int x = popInt(), y = popInt();
+                if (y < x) stack.push(String.valueOf(1));
+                else stack.push(String.valueOf(0));
+                return true;
+
+            }
+            case "<=" :{
+                int x = popInt(), y = popInt();
+                if (y <= x) stack.push(String.valueOf(1));
+                else stack.push(String.valueOf(0));
+                return true;
+            }
+            case "==" :{
+                int x = popInt(), y = popInt();
+                if (y == x) stack.push(String.valueOf(1));
+                else stack.push(String.valueOf(0));
+                return true;
+            }
+            case ">" :{
+                int x = popInt(), y = popInt();
+                if (y > x) stack.push(String.valueOf(1));
+                else stack.push(String.valueOf(0));
+                return true;  
+            }
+            case ">=" :{
+                int x = popInt(), y = popInt();
+                if (y >= x) stack.push(String.valueOf(1));
+                else stack.push(String.valueOf(0));
+                return true; 
+            }
+            case "spc" :{
+                System.out.print(" ");
+                return true;
+            }
+            case "nl" :{
+                System.out.println();
+                return true;
+            }
+            case "echo" :{
+                String x = stack.pop();
+                System.out.print(x);
+                return true;
+            }
+            case "dump" :{
+                System.out.print(stack.toString() + "\n");
+                return true;
+            }
+            case "not" :{
+                int x = popInt();
+                if (x == 0) stack.push("1");
+                else stack.push("0");
+                return true;
+            }
             default:
                 return false;
         }

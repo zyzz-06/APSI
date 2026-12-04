@@ -23,6 +23,7 @@ import izvedbe.LinkedStack;
  * Funkcija je zbirka razreda Directory.Function (podrazred {@code ArrayQueue<String>}), ki je že podan. Zbirke, ki jih ni v
  * slovarju, ni: get zanjo sproži CollectionException.
  */
+@SuppressWarnings("unused")
 public class Directory {
     /** Funkcija: vrsta nizov (simbolov telesa), ki se izvede, kadar se v programu pojavi njeno ime. Od navadne vrste jo loči samo tip. */
     public static class Function extends ArrayQueue<String> {
@@ -31,7 +32,9 @@ public class Directory {
         }
     }
 
+    @SuppressWarnings("unused")
     private Map<Collection<String>> zbirke;
+    @SuppressWarnings("unused")
     private int capacity;
 
     /** Directory za največ count zbirk; zbirke, izvedene s poljem, imajo kapaciteto capacity. */

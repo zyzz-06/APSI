@@ -11,66 +11,97 @@ import zbirke.Queue;
  * Zahtevnost: enqueue, dequeue, front, get, set, clear O(1); contains, toString O(n).
  */
 public class ArrayQueue<T> implements Queue<T> {
-    // TODO: atributi
+    int front;
+    int rear;
+    T[] podatki;
 
+    @SuppressWarnings("unchecked")
     public ArrayQueue(int capacity) {
-        // TODO
+        front = 0;
+        rear = 0;
+        podatki = (T[])new Object[capacity];
     }
 
     // ---- Collection ----
 
     /** Ali je zbirka prazna? */
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("TODO");
+        if (front == rear) return true;
+        return false;
     }
 
     /** Ali je zbirka polna (število elementov je doseglo kapaciteto)? */
     public boolean isFull() {
-        throw new UnsupportedOperationException("TODO");
+        if (rear == podatki.length) return true;
+        return false;
     }
 
     /** Vrne število elementov v zbirki. */
     public int count() {
-        throw new UnsupportedOperationException("TODO");
+        return rear - front;
     }
 
     /** Izprazni zbirko. */
     public void clear() {
-        throw new UnsupportedOperationException("TODO");
+        front = 0;
+        rear = 0;
     }
 
     /** Ali zbirka vsebuje element x (pri slovarju: ključ x)? */
     public boolean contains(T x) {
-        throw new UnsupportedOperationException("TODO");
+
+        for (int i = 0; i < podatki.length; i++) {
+            if (podatki[i].equals(x)) return true;
+
+        }
+        return false;
     }
 
     /** Vrne vsebino zbirke kot niz, elementi so ločeni s presledkom (za izpis in razhroščevanje). */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+                String rez = "";
+
+        for (int i = 0; i < count(); i++) {
+            rez+= podatki[i].toString() + " ";
+            };
+            
+            return rez.trim();
+        }
     }
 
     // ---- Indexed ----
 
     /** Vrne element na indeksu i. Za neveljaven indeks (negativen ali vsaj count()) sproži CollectionException. */
     public T get(int i) throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        if (i < 0 || i >= count() ) {
+            throw new CollectionException("Napačen indeks");
+    }
+        return podatki[i]; 
     }
 
     /** Element na indeksu i zamenja z x. Za neveljaven indeks (negativen ali vsaj count()) sproži CollectionException. */
     public void set(int i, T x) throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        if (i < 0 || i >= count() ) {
+            throw new CollectionException("Napačen indeks");
+    }
+        podatki[i] = x;
     }
 
     // ---- Queue ----
 
     /** Doda x na konec vrste. Če je vrsta polna, sproži CollectionException. */
     public void enqueue(T x) throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        if (isFull()) throw new CollectionException("Polna vrsta");
+        podatki[rear] = x;
+        rear+=1;
+   
     }
 
     /** Odstrani in vrne element z začetka vrste. Če je vrsta prazna, sproži CollectionException. */
     public T dequeue() throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        if (isEmpty()) throw new CollectionException("Prazna vrsta.");
+        
+
     }
 
     /** Vrne element z začetka vrste brez odstranitve. Če je vrsta prazna, sproži CollectionException. */
@@ -78,3 +109,4 @@ public class ArrayQueue<T> implements Queue<T> {
         throw new UnsupportedOperationException("TODO");
     }
 }
+

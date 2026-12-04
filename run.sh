@@ -61,10 +61,10 @@ case "$cmd" in
         ;;
     test-primeri)
         build
-        python3 skripte/preveri.py examples "$@"
+        python skripte/preveri.py examples "$@"
         ;;
     pripravi-oddajo)
-        python3 skripte/flatten.py "$@"
+        python skripte/flatten.py "$@"
         ;;
     clean)
         rm -rf "$OUT" skripte/__pycache__
