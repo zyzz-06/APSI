@@ -32,7 +32,7 @@ public class ArrayQueue<T> implements Queue<T> {
 
     /** Ali je zbirka polna (število elementov je doseglo kapaciteto)? */
     public boolean isFull() {
-        if (rear == podatki.length) return true;
+        if (count() == podatki.length) return true;
         return false;
     }
 
@@ -50,8 +50,8 @@ public class ArrayQueue<T> implements Queue<T> {
     /** Ali zbirka vsebuje element x (pri slovarju: ključ x)? */
     public boolean contains(T x) {
 
-        for (int i = 0; i < podatki.length; i++) {
-            if (podatki[i].equals(x)) return true;
+        for (int i = 0; i < count(); i++) {
+            if (podatki[(i + front) % podatki.length].equals(x)) return true;
 
         }
         return false;
@@ -62,12 +62,12 @@ public class ArrayQueue<T> implements Queue<T> {
                 String rez = "";
 
         for (int i = 0; i < count(); i++) {
-            rez+= podatki[i].toString() + " ";
+            rez+= podatki[(i + front) % podatki.length].toString() + " ";
             };
             
             return rez.trim();
         }
-    }
+    
 
     // ---- Indexed ----
 
@@ -76,7 +76,7 @@ public class ArrayQueue<T> implements Queue<T> {
         if (i < 0 || i >= count() ) {
             throw new CollectionException("Napačen indeks");
     }
-        return podatki[i]; 
+        return podatki[(i + front) % podatki.length]; 
     }
 
     /** Element na indeksu i zamenja z x. Za neveljaven indeks (negativen ali vsaj count()) sproži CollectionException. */
@@ -84,7 +84,7 @@ public class ArrayQueue<T> implements Queue<T> {
         if (i < 0 || i >= count() ) {
             throw new CollectionException("Napačen indeks");
     }
-        podatki[i] = x;
+        podatki[( i + front) % podatki.length] = x;
     }
 
     // ---- Queue ----
@@ -92,7 +92,7 @@ public class ArrayQueue<T> implements Queue<T> {
     /** Doda x na konec vrste. Če je vrsta polna, sproži CollectionException. */
     public void enqueue(T x) throws CollectionException {
         if (isFull()) throw new CollectionException("Polna vrsta");
-        podatki[rear] = x;
+        podatki[rear % podatki.length] = x;
         rear+=1;
    
     }
@@ -100,13 +100,17 @@ public class ArrayQueue<T> implements Queue<T> {
     /** Odstrani in vrne element z začetka vrste. Če je vrsta prazna, sproži CollectionException. */
     public T dequeue() throws CollectionException {
         if (isEmpty()) throw new CollectionException("Prazna vrsta.");
-        
+        int vrni = front % podatki.length;
+        front+=1;
+        return podatki[vrni];
 
     }
 
     /** Vrne element z začetka vrste brez odstranitve. Če je vrsta prazna, sproži CollectionException. */
     public T front() throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        
+        if(isEmpty()) throw new CollectionException("Prazna vrsta");
+        return podatki[front  % podatki.length];
     }
 }
 

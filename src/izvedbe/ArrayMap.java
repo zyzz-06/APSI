@@ -10,37 +10,47 @@ import zbirke.Map;
  * Zahtevnost: put, get, remove, contains, containsValue, toString O(n); count, clear O(1).
  */
 public class ArrayMap<T> implements Map<T> {
-    // TODO: atributi
+    String[] keys;
+    T[] values;
+    int st_parov;
 
+    @SuppressWarnings("unchecked")
     public ArrayMap(int capacity) {
-        // TODO
+        keys = new String[capacity];
+        values = (T[]) new Object[capacity];
+        st_parov = 0;
     }
 
     // ---- Collection ----
 
     /** Ali je zbirka prazna? */
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("TODO");
+        if (count() == 0) return true;
+        return false;
     }
 
     /** Ali je zbirka polna (število elementov je doseglo kapaciteto)? */
     public boolean isFull() {
-        throw new UnsupportedOperationException("TODO");
+        if (keys.length == count()) return true;
+        return false;
     }
 
     /** Vrne število elementov v zbirki. */
     public int count() {
-        throw new UnsupportedOperationException("TODO");
+        return st_parov;
     }
 
     /** Izprazni zbirko. */
     public void clear() {
-        throw new UnsupportedOperationException("TODO");
+        st_parov = 0;
     }
 
     /** Ali zbirka vsebuje element x (pri slovarju: ključ x)? */
     public boolean contains(String x) {
-        throw new UnsupportedOperationException("TODO");
+        for (int i = 0; i < keys.length; i++) {
+            if (keys[i] == x) return true;
+        }
+        return false;
     }
 
     /** Vrne vsebino zbirke kot niz, elementi so ločeni s presledkom (za izpis in razhroščevanje). */
